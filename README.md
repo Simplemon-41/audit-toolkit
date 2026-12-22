@@ -1,8 +1,8 @@
 # Audit Toolkit — untuk auditor eksternal SealedPay
 
-Repo ini disiapkan untuk **teman damin yang akan mengaudit SealedPay**
-sebagai auditor eksternal. Isinya scope, fokus pemeriksaan, checklist,
-template laporan, dan cara melaporkan temuan ke damin.
+Repository ini disiapkan untuk **auditor eksternal SealedPay**.
+Isinya scope, fokus pemeriksaan, checklist, template laporan, dan
+prosedur pelaporan temuan kepada project owner.
 
 ## Scope SealedPay
 
@@ -29,7 +29,7 @@ template laporan, dan cara melaporkan temuan ke damin.
 
 ## Fokus audit: ACL/decrypt auditor-only
 
-Keputusan damin 22 Des 2026: **total run auditor-only, tidak ada opsi
+Keputusan project owner (22 Des 2026): **total run auditor-only, tidak ada opsi
 publicly decryptable.** Periksa terutama:
 
 1. Gaji individu hanya bisa didecrypt vault + karyawan itu sendiri.
@@ -59,7 +59,7 @@ contoh tersanitasi di `examples/`). Itu **titik awal, bukan pengganti
 auditmu**: periksa ulang klaimnya, cari yang terlewat, dan jangan
 percaya kesimpulan self-audit tanpa bukti sendiri.
 
-## Cara kerja dan lapor temuan ke damin
+## Prosedur kerja dan pelaporan temuan
 
 1. Clone repo SealedPay, jalankan `forge test` (63/63 saat self-audit)
    dan script bantu di `scripts/` repo ini pada repo target.
@@ -68,11 +68,12 @@ percaya kesimpulan self-audit tanpa bukti sendiri.
 3. Tulis laporan dari `templates/SELF_AUDIT_TEMPLATE.md` (sesuaikan
    judulnya jadi laporan audit eksternal), sertakan area bersih
    beserta buktinya, bukan sekadar "aman".
-4. Kirim laporan ke **damin** langsung (chat/file), satu temuan satu
-   entri: judul, severity, lokasi kode, PoC, dampak, saran perbaikan.
-   Temuan kritis sampaikan duluan, jangan tunggu laporan lengkap.
-5. Jangan publikasi temuan sebelum damin setuju, jangan sentuh
-   mainnet/dana nyata, jangan masukkan secret/kunci ke laporan.
+4. Kirim laporan kepada **project owner** melalui kanal yang disepakati,
+   satu temuan satu entri: judul, severity, lokasi kode, PoC, dampak,
+   saran perbaikan. Temuan kritis sampaikan duluan, jangan tunggu
+   laporan lengkap.
+5. Jangan publikasikan temuan sebelum project owner menyetujui, jangan
+   sentuh mainnet/dana nyata, jangan masukkan secret/kunci ke laporan.
 
 ## Prinsip
 
