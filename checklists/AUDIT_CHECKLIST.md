@@ -1,37 +1,38 @@
-# Checklist Audit
+# Audit Checklist
 
 ## Scope
-- [ ] Kontrak/file dalam scope, versi/commit persis, yang di luar scope
-- [ ] Deployment aktif vs source: alamat dan bytecode cocok
+- [ ] Contracts/files in scope, exact version/commit, and what is out of scope
+- [ ] Active deployment versus source: addresses and bytecode match
 
-## Kontrak
-- [ ] Access control tiap fungsi sensitif, role immutable atau bisa diganti siapa
+## Contracts
+- [ ] Access control on every sensitive function; which roles are immutable
+      and who can change the rest
 - [ ] Replay: nonce, domain binding, signature malleability (s/v), deadline
-- [ ] Overflow/underflow, unchecked block, batas tipe
-- [ ] Reentrancy: callback token, CEI, nonReentrant
-- [ ] Akuntansi: counter vs saldo nyata, invariant dibuktikan bukan dipercaya
-- [ ] Zero-output/zero-amount, rounding, presisi desimal
-- [ ] Front-running/sandwich: minOut, deadline, oracle
+- [ ] Overflow/underflow, unchecked blocks, type bounds
+- [ ] Reentrancy: token callbacks, checks-effects-interactions, nonReentrant
+- [ ] Accounting: counters versus actual balances; invariants proven, not assumed
+- [ ] Zero-output/zero-amount cases, rounding, decimal precision
+- [ ] Front-running/sandwiching: minOut, deadline, oracle
 
-## ACL / Decrypt (confidential/FHE)
-- [ ] Daftar semua handle terenkripsi dan siapa boleh decrypt
-- [ ] Semua jalur publicly decryptable: memang disengaja?
-- [ ] Fallback frontend tidak membuka jalur publik diam-diam
-- [ ] Grant tidak bisa dicabut? Rotasi role bagaimana
-- [ ] Nilai terdekripsi dibersihkan saat ganti wallet/akun
+## ACL / Decryption (confidential/FHE)
+- [ ] Inventory of every encrypted handle and who may decrypt it
+- [ ] Every publicly decryptable path: is it intentional?
+- [ ] Frontend fallbacks do not silently open a public path
+- [ ] Irrevocable grants? How does role rotation work?
+- [ ] Decrypted values are cleared on wallet/account switch
 
 ## Frontend
 - [ ] XSS: innerHTML/dangerouslySetInnerHTML/eval
-- [ ] Alamat kontrak dari input user diverifikasi sebelum grant/approve
-- [ ] Durasi operator/allowance seminimal mungkin
-- [ ] State UI lengkap vs state kontrak
+- [ ] User-supplied contract addresses are verified before grant/approve
+- [ ] Operator/allowance duration is as short as possible
+- [ ] UI state is complete versus contract state
 
-## Klaim vs Kode
-- [ ] README/docs/whitepaper: setiap klaim keamanan cocok dengan kode
-- [ ] Angka (test count, alamat, URL) tidak basi
-- [ ] Batasan yang diketahui ditulis, bukan disembunyikan
+## Claims versus Code
+- [ ] README/docs/whitepaper: every security claim matches the code
+- [ ] Figures (test counts, addresses, URLs) are not stale
+- [ ] Known limitations are documented, not hidden
 
-## Secret & Dependensi
-- [ ] Scan secret di source, bundle, git history
-- [ ] npm audit / OSV scan, CVE dicatat dengan keputusan sadar
-- [ ] CSP/header keamanan hosting
+## Secrets & Dependencies
+- [ ] Secret scan across source, bundle, and git history
+- [ ] npm audit / OSV scan; CVEs recorded with a conscious decision
+- [ ] CSP / hosting security headers

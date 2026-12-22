@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Cari klaim keamanan di docs untuk dicocokkan manual dengan kode.
+# Find security claims in the docs for manual cross-checking against the code.
 set -u
 TARGET="${1:-.}"
 grep -RInE --include='*.md' \
-  '(audited|audit|secure|aman|never|tidak pernah|only|hanya|guarantee|jamin)' \
+  '(audited|audit|secure|never|only|guarantee)' \
   "$TARGET" | head -80 || true

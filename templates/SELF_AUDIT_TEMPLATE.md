@@ -1,15 +1,15 @@
-# Self-audit — <tanggal> (internal, BUKAN audit independen)
+# Self-audit — <date> (internal, NOT an independent audit)
 
-Scope: <kontrak/file, commit>. Di luar scope: <...>.
-Metode: <review manual, PoC, test>. Reviewer kedua: <siapa/tidak ada, jujur>.
-Test sesudah perbaikan: <x/y lolos>.
+Scope: <contracts/files, commit>. Out of scope: <...>.
+Method: <manual review, PoC, tests>. Second reviewer: <who/none, stated honestly>.
+Tests after fixes: <x/y passing>.
 
-## Temuan (dibuktikan, diperbaiki, regression test)
-### F-01 — <judul> (<severity>)
-<mekanisme, dampak, PoC, perbaikan, regression test>
+## Findings (proven, fixed, regression-tested)
+### F-01 — <title> (<severity>)
+<mechanism, impact, PoC, fix, regression test>
 
-## Area diperiksa, tanpa temuan (dengan bukti)
-- <area>: <bukti test/file>
+## Areas reviewed, no findings (with evidence)
+- <area>: <test/file evidence>
 
-## Sisa risiko / batas yang diterima
-- <risiko, alasan diterima, syarat mainnet>
+## Residual risks / accepted limitations
+- <risk, reason accepted, mainnet precondition>
